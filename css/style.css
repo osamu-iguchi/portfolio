@@ -1,0 +1,2818 @@
+@charset "utf-8";
+
+
+
+/*リセットCSS（sanitize.css）の読み込み
+---------------------------------------------------------------------------*/
+@import url("https://unpkg.com/sanitize.css");
+
+
+/*Font Awesomeの読み込み
+---------------------------------------------------------------------------*/
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css");
+
+
+/*テンプレート専用cssファイルの読み込み
+---------------------------------------------------------------------------*/
+@import url("animation.css");
+@import url("inview.css");
+
+
+
+
+
+
+
+
+/*全体の設定
+---------------------------------------------------------------------------*/
+html,body {
+	margin: 0;padding: 0;
+	min-height: 100vh;
+	overflow-x: hidden;
+}
+
+body {
+	font-family:  "Kosugi Maru", "メイリオ", Meiryo, Osaka,
+	"ＭＳ Ｐゴシック", "MS PGothic", sans-serif;	/*フォント種類*/
+	-webkit-text-size-adjust: none;
+	background: #FFFD52 url(../images/bg_kazari.png) no-repeat left top / 100%;	/*背景色、背景壁紙の読み込み*/
+	color: #57524b;		/*全体の文字色*/
+	line-height: 2;		/*行間*/
+}
+
+/*リセット*/
+figure {margin: 0;}
+dd {margin: 0;}
+nav {margin: 0;padding: 0;}
+
+/*table全般の設定*/
+table {border-collapse:collapse;}
+
+/*画像全般の設定*/
+img {border: none;max-width: 100%;height: auto;vertical-align: middle;}
+
+/*videoタグ*/
+video {max-width: 100%;}
+
+/*iframeタグ*/
+iframe {width: 100%;}
+
+/*ul,olタグ*/
+ul, ol {margin-bottom: 30px;}
+
+/*section全般の設定*/
+section > div {
+	padding: 50px 10%;	/*上下、左右に空ける余白*/
+}
+
+.slider-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+p {
+  width: 100%;
+}
+
+/*リンクテキスト全般の設定(ジャンプボタン)
+---------------------------------------------------------------------------*/
+.top-menu a {
+  color: #4b574b;     /*文字色*/
+  transition: 0.3s;
+  font-size: 0.85em;
+  margin-right: 20px;
+  white-space: nowrap;  /* 改行防止 */
+
+  /* 黄色の縁取り */
+  text-shadow:
+  -3px -3px 0 #FFFD52,
+   3px -3px 0 #FFFD52,
+  -3px  3px 0 #FFFD52,
+   3px  3px 0 #FFFD52;
+}
+
+.jump-button,
+a:hover {
+	color: #938a7d;	/*マウスオン時の文字色*/
+}
+
+.top-menu,
+.top-logo {
+	display: flex; /*横並び*/
+	  position: relative;
+  z-index: 10;
+}
+.top-menu {
+	margin-top: 20px;
+	margin-left: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, auto); /* 2列 */
+  justify-content: end;  /* 右寄せ */
+  gap: 8px 12px;        /* 縦 横の間隔 */
+}
+
+
+
+
+
+/*header（ロゴなどが入った最上段のブロック）
+---------------------------------------------------------------------------*/
+/*ヘッダーブロック*/
+
+.top-wrapper {
+  max-width: 1200px;   /* 好きな幅（1100〜1300くらいが綺麗） */
+  width: 100%;
+  margin: 0 auto;      /* ← 中央固定のコア */
+  position: relative;  /* ← イラスト配置の基準になる */
+}
+
+header {
+	display: block;					/*flexボックスを使う指定*/
+	max-width: 1400px;				/*最大幅*/
+	margin-bottom: 10px;
+}
+
+/*興味と好奇心～コピー　設定*/
+.header-main {
+  display: flex;
+  justify-content: space-between; 
+}
+.left-img {
+  	width: 55%;
+	margin-top: 80px;   /* ↓ 下に下げる */
+	margin-left: 0px;  /* → 右に動かす */
+	  position: relative;
+	z-index: 30;
+}
+
+
+/* スライド */
+.slider img {
+	  transform: translate(30px, 20px);
+	  margin-left: 120px;   /* ← 右に動く */
+  margin-top: 20px;    /* ← 下に動く */
+  width: 56%;
+  height: auto;
+}
+.slider_area {
+  	display: flex;
+	align-items: flex-start; 
+	  position: relative;
+	  z-index: 1; 
+}
+
+
+
+
+
+/*イベントタイトル「電子クラフト＆プログラミング」ロゴ画像への設定*/
+.event_title {
+	margin-top: 1vw;	/*ロゴの上に空けるスペース*/
+	padding-top: 0;
+}
+.event_title img {
+	position: relative;
+	top: 0.4em;
+
+	padding-top: 0;
+	margin-bottom: 3px;
+
+	width: 65%;
+
+	display: block;
+
+	margin-left: auto;
+	margin-right: auto;
+
+  margin-top: -20px;
+
+	z-index: 5;
+}
+
+
+/*「ABCパソコン教室」ロゴ画像の設定*/
+.top-logo .tel {
+  width: auto;        /* ← ここ変更 */
+  height: 85px;       /* ← 好きな高さに調整 */
+
+  display: block;
+  margin-top: 20px;
+  margin-left: 0px;
+}
+
+
+
+
+/*メニュー設定
+---------------------------------------------------------------------------*/
+/*最後のメニューの下に余白をあける*/
+#menubar.db li:last-of-type a {
+	padding-bottom: 80px;
+}
+
+/*メニュー1個あたりの設定*/
+#menubar ul a {
+	display: block;
+	text-decoration: none;
+	padding: 20px;	/*メニュー内の余白*/
+}
+
+/*装飾文字（英語表記）*/
+#menubar ul span {
+	display: block;
+	font-size: 0.7em;	/*文字サイズ。70%。*/
+	opacity: 0.5;		/*透明度。50%色がでた状態。*/
+}
+
+
+
+
+
+
+/*decoブロック（色がついた装飾タイプのブロック）
+---------------------------------------------------------------------------*/
+/*decoブロックの設定*/
+.deco {
+	background: 
+	url(../images/bg_deco_top.png) repeat-x center top / 1000px,		/*ブロック上部の背景画像の指定。1000pxは画像幅。*/
+	url(../images/bg_deco_bottom.png) repeat-x center bottom / 1000px;	/*ブロック下部の背景画像の指定。1000pxは画像幅。*/
+	padding-top: 199px;		/*上部の背景画像の本体の「幅」を1000pxにした際の画像の「高さ-1」をここで設定します*/
+	padding-bottom: 54px;	/*下部の背景画像の本体の「幅」を1000pxにした際の画像の「高さ-1」をここで設定します*/
+	color: #fff;	/*文字色*/
+}
+
+/*上で読み込む背景画像のカラーを抜き出して指定して下さい。*/
+.deco > div {
+	background: rgb(0 112 255);
+}
+
+/*decoブロックのh2見出し*/
+.deco h2 {
+	color: #FFFD52;	/*文字色*/
+	text-shadow: 1px 1px 1px rgba(0,0,0,0.3);	/*テキストの影。右へ、下へ、距離、0,0,0は黒の事で0.3は30%色が出た状態。*/
+}
+
+/*decoブロック、フッターブロック内にあるcolor-themeの文字色*/
+.deco .color-theme, .deco .color-theme a,
+.block-footer .color-theme {
+	color: #ffe13d !important;
+}
+
+/*リンクテキストの文字色*/
+.deco a {
+	color: #fff;
+}
+
+/*リンクテキストのマウスオン時の文字色*/
+.deco a:hover {
+	color: #fffeb6;
+}
+
+
+.naritai {
+  position: relative;   /* ← これ追加（画像配置用） */
+  max-width: 1000px;
+  width: 90%;
+  margin: 0 auto 30px;
+}
+
+/* 左（テキスト） */
+.naritai_text {
+	  flex: 1;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.naritai_text p {
+  font-size: 20px;
+  line-height: 2.5;
+   text-align: justify;
+  text-justify: inter-ideograph;
+}
+
+/* 右（画像） */
+.naritai_img {
+  position: absolute;
+  top: -20px;
+  right: 0;
+  width: 180px;
+}
+
+.naritai_img img {
+  width: 70%;
+  height: auto;
+}
+
+
+
+
+/*mainブロック設定
+---------------------------------------------------------------------------*/
+/*mainブロック内のh2タグ*/
+
+main h4 {
+	position: relative;
+	color: rgb(0 112 255);			/*文字色*/
+	/*文字サイズ。remの単位についてはテンプレート内の解説をお読み下さい。*/
+	letter-spacing: 0em;	/*文字間隔を少し広くする*/
+	margin: 0 20px 30px;	/*上、左右、下へ空けるスペース*/
+	line-height: 1.5;		/*行間*/
+}
+
+main h2 {
+	position: relative;
+	color: rgb(0 112 255);			/*文字色*/
+	font-size: 3.0rem;		/*文字サイズ。remの単位についてはテンプレート内の解説をお読み下さい。*/
+	letter-spacing: 0em;	/*文字間隔を少し広くする*/
+	margin: 0 20px 30px;	/*上、左右、下へ空けるスペース*/
+	line-height: 1.5;		/*行間*/
+}
+
+
+
+/*mainブロック内のh3タグ*/
+main h3 {
+	position: relative;
+	font-size: 1.8rem;		/*文字サイズ。remの単位についてはテンプレート内の解説をお読み下さい。*/
+	margin: 0;	/*上、左右、下へ空けるスペース*/
+}
+
+/*mainブロック内のh3タグ内のulineタグ*/
+main h3 .uline {
+	background: url(../images/u_line1.png) repeat-x center bottom / 100px;	/*下線のイラスト*/
+	padding: 0 15px 10px;	/*上、左右、下への余白*/
+}
+
+/*装飾文字(small)の指定*/
+h2 .small {
+	display: block;
+	font-size: 0.4em;		/*文字サイズを40%にする*/
+}
+
+/*mainブロックのpタグ*/
+main p {
+	margin: 0 20px 30px;	/*上、左右、下へ空けるスペース*/
+}
+
+/*微調整*/
+main h2 + p,main h3 + p {
+	margin-top: -10px;
+}
+h2,h3,
+.parent {
+  text-align: center;
+}
+
+
+.wide-space {
+  line-height: 2.5; /* 通常(1.5程度)より広く設定 */
+}
+
+
+/*君もスーパーキッズになれるかも*/
+.center-text {
+  font-size: 40px;
+  display: block;
+  text-align: center;
+  margin-bottom: 20px;
+}
+.emphasis_design7 span {
+  border-bottom: 8px double #4d9bc1;
+}
+
+
+
+.summer-title {
+  text-align: center;
+  font-size: 32px;   /* ← PCサイズ */
+  line-height: 1.3;
+}
+
+
+
+
+/*２カラム利用時
+---------------------------------------------------------------------------*/
+.c2 {
+	display: flex;
+	flex-direction: column;
+}
+
+
+/*２カラム利用時のmainブロック（※冒頭に「.(ドット)」がついていない「main」とは全く異なるので注意して下さい）
+---------------------------------------------------------------------------*/
+.main {
+	order: 0;	/*.mainと.subの配置指定。数字が小さい順に並びます。*/
+}
+
+
+/*２カラム利用時のsubブロック
+---------------------------------------------------------------------------*/
+.sub {
+	order: 1;	/*.mainと.subの配置指定。数字が小さい順に並びます。*/
+}
+
+
+/*subブロックで使っているメニュー
+---------------------------------------------------------------------------*/
+/*メニュー全体を囲むブロック*/
+.submenu {
+	background: #fff;			/*背景色*/
+	border-radius: 10px;		/*角丸のサイズ*/
+	border: 5px solid rgb(0 112 255);	/*枠線の幅、線種、色*/
+	padding: 10px 0;			/*上下、左右へのメニュー内の余白*/
+	color: #57524b;				/*文字色*/
+}
+
+/*色のついたブロックでの枠線の色*/
+.deco .submenu {
+	border-color: #1FA8FF;
+}
+
+/*メニュー一個あたりの設定*/
+.submenu li {
+	border-bottom: 2px dotted #ccc;	/*下線の幅、線種、色*/
+}
+
+/*リンクテキスト*/
+.submenu a {
+	display: block;text-decoration: none;
+	padding: 10px 20px;	/*上下、左右へのメニュー内の余白*/
+	color: #57524b;				/*文字色*/
+}
+
+/*マウスオン時*/
+.submenu a:hover {
+	background: rgb(0 112 255);	/*背景色*/
+	color: #ffffff;			/*文字色*/
+}
+
+/*地図
+---------------------------------------------------------------------------*/
+.block-map {
+	margin-top: 50px;		/*フッターのロゴに重ねる為の指定。この行を削除すれば、ロゴの下に通常通り配置されます。*/
+	margin-bottom: 60px;	/*地図の下に空けるスペース。フッターメニューとの間の余白バランスをとって下さい。*/
+}
+
+
+
+/*footer（コピーライトを囲むブロック。下にあるfooterとは異なるタグなので間違えないで下さい。）
+---------------------------------------------------------------------------*/
+/*フッターブロック*/
+.block-footer {
+	background: rgb(0 112 255);	/*背景色*/
+	color: #fff;			/*文字色*/
+	margin-top: 50px;		/*フッターの上部(外側)に空けるスペース。上にあるコンテンツとのバランス調整です。*/
+	font-size: 1.2rem;		/*文字サイズ。remの単位についてはテンプレート内の解説をお読み下さい。*/
+}
+
+/*リンクテキスト*/
+.block-footer a {
+	color: #ffffff;text-decoration: none;
+}
+
+
+/*フッター設定
+---------------------------------------------------------------------------*/
+
+/*ulタグ（メニューの列単位）*/
+.block-footermenu ul {
+	margin: 0;
+	padding: 0 5px;
+	flex: 1;
+	list-style: none;
+}
+/*リンクテキスト*/
+.block-footermenu a {
+	opacity: 0.7;	/*透明度。70%色がついた状態。*/
+}
+.block-footermenu a:hover {
+	opacity: 1;		/*マウスオン時に色を100%にする*/
+}
+
+
+/*フッター設定（最下部のコピーライトの部分）
+---------------------------------------------------------------------------*/
+footer {text-align: center;}
+footer .pr {display: block;}
+.Copyright {
+	font-size: 12px;
+	margin-bottom: 50px;
+}
+
+.footer_jyusyo {
+  font-size: 15px;
+    padding: 10px 10px; 
+
+  display: flex;
+  justify-content: center;
+  align-items: center;   /* ← 縦中央にする（おすすめ） */
+  text-align: center;
+  color: #fff;           /* ← 文字を白に（見やすく） */
+}
+
+#footer {
+  background: #0070ff;  /* ← 青を親に付ける */
+    padding: 20px 0;
+    
+}
+footer,
+.Copyright {
+  color: #fff;
+}
+footer a:hover {
+  color: #fff;
+  opacity: 0.8;  /* ← 少しだけ変化つける */
+}
+footer a {
+  color: #fff;
+}
+footer {
+  text-align: center;
+}
+
+.Copyright {
+  text-align: center;
+}
+
+footer .pr {
+  text-align: center;
+}
+footer a {
+  display: inline-block;
+}
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+
+
+
+.Copyright {
+  text-align: center;
+  margin-bottom: 50px;
+}
+.Copyright p {
+  margin: 5px 0;
+}
+#footer > div {
+  padding: 10px 0;  /* ← 小さくする */
+}
+
+/*listブロック（２カラムタイプ、横長タイプ）、list2ブロック（枠が動く３カラムタイプ）の設定
+---------------------------------------------------------------------------*/
+/*１個あたりのボックスの指定。「２カラムタイプ」「横長タイプ」共通に適用されます。*/
+
+/*体験学習　文字などの設定*/
+.list10 {
+	max-width: 1300px;   /* ← 追加（ここが超重要） */
+	width: 90%;         /* ← 画面に対して余白確保 */
+	margin: 0 auto 30px; 
+  
+	display: flex;					/*flexボックスを使う指定*/
+  gap: 40px;                   /* ← 余白はgapで管理 */
+
+	background: #fff;				/*背景色。*/
+	color: #57524b;					/*文字色*/
+	padding: 50px;					/*ボックス内の余白*/
+	box-shadow: 2px 2px 10px rgba(0,0,0,0.15);	/*ボックスの影。右へ、下へ、ぼかし幅の順。0,0,0は黒の事で0.15は色が15%出た状態。*/
+	border-radius: 8px;				/*角を丸くする指定*/
+	overflow: hidden;				/*はみ出た要素を非表示にする。画像の角が飛び出ないようにする為の指定です。*/
+}
+
+/* 	「電子クラフト」「プログラミング」タイトル画像 */
+/* 体験学習の写真やイメージの指定 */
+.image-container {
+	display: flex;                /* Flexboxを有効化 */
+	flex-direction: column;       /* 縦並びにする */
+	gap: 10px;                    /* 画像間の余白 */
+    width: 45%;
+}
+.image-container img:not(.title-img) {
+    width: 95%;
+}
+/* 左：テキスト全部 */
+.text-area {
+  width: 55%;
+  margin-left: 0;
+  margin-right: auto; 
+}
+
+/* 青い見出し */
+.list10 h4 {
+	font-size: 200%;
+	margin: 5px 0 0 0;
+}
+.text-area img.title-img {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+
+  margin: 0 0 10px 0;   /* ← 左寄せ固定 */
+}
+
+.text-area p {
+  text-align: left;
+  margin-left: 0;
+}
+
+.text-area p:first-of-type {
+  margin-left: 0;
+}
+
+  .list10 h4 {
+    font-size: 1.3rem;   /* ← 小さく */
+  }
+
+
+
+
+/*プログラミング学習の必修化　設定
+---------------------------------------------------------------------------*/
+.block-hissyuu {
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.block-hissyuu p {
+  display: block;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+.block-hissyuu h3 {
+  max-width: 900px;
+  margin: 20px auto;  /* ← 上下余白も追加 */
+  line-height: 2;
+  text-align: center; /* ← 今のデザインなら中央が自然 */
+}
+
+
+
+
+
+.container {
+	display: flex;
+	justify-content: space-between;
+	gap: 30px;
+
+	max-width: 1100px;  /* ← 追加 */
+	margin: 0 auto;     /* ← 追加（超重要） */
+	width: 90%;
+}
+
+.list20 {
+	flex: 1;
+
+	margin-top: 30px;
+	margin-bottom: 60px;
+	background: #fff;
+	color: #57524b;
+	padding: 30px 40px;
+	box-shadow: 2px 2px 10px rgba(0,0,0,0.15);
+	border-radius: 8px;
+}
+
+.list20 h4 {
+	display: block;
+	width: 100%;
+	max-width: 400px;   /* ← 本文と同じ値にする */
+	margin: 0 auto 20px; /* ← 中央寄せ */
+	background: rgb(0 112 255);
+	color: #fff;
+	padding: 15px 20px;
+}
+.list20 p {
+	max-width: 400px;   /* ← h4と同じ値にする */
+	margin: 0 auto 15px;
+		text-align: justify;        /* ← 両端揃え */
+  	text-justify: inter-ideograph;
+}
+.list20 h4 {
+	font-size: 1.7em;
+}
+
+
+
+
+.yellow {
+	color: #FFFD52; /* 黄色 */
+	font-weight: bold;
+}
+
+.blue {
+	color: rgb(0 112 255); /* 青色 */
+  font-weight: 900;
+}
+
+
+/*リンクテキストの文字色*/
+.list a {
+	color: #57524b;
+}
+
+/*マウスオン時のリンクテキストの文字色*/
+.list a:hover {
+	color: #938a7d;
+}
+
+/*h4タグの指定。「２カラムタイプ」「横長タイプ」「３カラムタイプ（フレームが動く）」共通に適用されます。*/
+.list h4,
+.list2 h4 {
+	margin: 100px;
+	font-size: 120%;		/*文字サイズを120%に*/
+	font-weight: 700; /* または bold */
+	margin-bottom: 5px;	/*下に空けるスペース*/
+}
+
+
+/*下部　青バック　説明文　文字関係の設定*/
+
+.natuyasumi {
+  max-width: 800px;     /* ← 横幅を制限（重要） */
+  margin: 0 auto;       /* ← 中央配置 */
+
+  line-height: 1.8;     /* ← 読みやすさ調整（任意） */
+  font-size: 25px;
+      text-align: justify;
+  text-justify: inter-ideograph;
+}
+
+/*地域プロジェクト　文字関係の設定*/
+.proj-wrap {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 20px; 
+}
+.proj-wrap * {
+  box-sizing: border-box;
+}
+.proj-wrap p,
+.proj-wrap span {
+	  width: auto;
+  margin-left: 0;
+  margin-right: 0;
+      text-align: justify;
+  text-justify: inter-ideograph;
+}
+
+.t_proj_title {
+  width: 100%;
+  padding: 20px 0;
+}
+
+.t_proj_title,
+.line {
+	width: 100%;
+	margin: 0 auto 10px; /* ← 中央寄せ追加 */
+	text-align: center;
+}
+
+.t_proj_title,
+.h3 {
+	font-size: 39px;
+	margin-bottom: -30px;
+}
+
+.t_proj,
+.t_proj_b {
+	   width: 90%;
+	   margin: 20px auto;
+	text-align: center;
+	font-size: 21px;
+	font-weight: bold;
+	padding: 0px 25px;   
+	color: rgb(0 112 255);
+	background-color: #FFFFFF;
+	  box-sizing: border-box;
+}
+
+.wrap-flex {
+	flex-wrap: wrap;
+    display: flex;
+  justify-content: center;
+    gap: 10px;
+}
+.t_proj_c {
+  display: block !important;
+  width: fit-content !important;
+  margin: 1px auto 1px !important;
+  padding: 2px 16px;
+  	font-size: 16px;
+  color: #FFFFFF;
+  background-color: #163ebe;
+}
+
+
+
+
+
+
+
+
+/*pタグの指定。「２カラムタイプ」「横長タイプ」「３カラムタイプ（フレームが動く）」共通に適用されます。*/
+.list p,
+.list2 p {
+	margin: 0;
+}
+
+/*「２カラムタイプ」と「３カラムタイプ（フレームが動く）」のlistボックス全体を囲むボックス*/
+.list-container {
+	display: flex;					/*flexボックスを使う指定*/
+	flex-wrap: wrap;				/*折り返す指定*/
+	justify-content: space-between;	/*並びかたの種類の指定*/
+
+}
+
+/*「２カラムタイプ」のlistボックス。１個あたりのボックスの指定です。*/
+.list-container .list {
+	flex-direction: column;			/*子要素を縦並びにする*/
+	justify-content: space-between;	/*並びかたの種類の指定*/
+	align-items: stretch;			/*垂直揃えをデフォルトに戻す指定。*/
+}
+
+
+
+
+
+
+
+
+/*btnの設定
+---------------------------------------------------------------------------*/
+/*ボタン*/
+
+
+.button-underline::after {
+  /* 省略 */
+
+  width: 100%;
+  background-color: var(--button-underline-color);
+  transform: scaleX(0);
+  transform-origin: right top;
+}
+
+@media (any-hover: hover) {
+  .button-underline::after {
+    /* イージングはeaseOutExpo（https://ics.media/entry/18730/）を使用 */
+    transition: transform 0.2s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .button-underline:hover::after {
+    /* イージングはeaseInOutExpo（https://ics.media/entry/18730/）を使用 */
+    transition: transform 0.4s cubic-bezier(0.9, 0, 0, 1);
+    transform: scaleX(1);
+    transform-origin: left top;
+  }  
+}
+
+
+
+
+
+/*ボタンのマウスオン時*/
+.btn a:hover,
+.btn input:hover {
+	filter: brightness(1.1);	/*少しだけ明るくする*/
+	cursor: pointer;
+	color: #fff;			/*文字色*/
+}
+
+
+
+/*list、list2内で使う場合のボタン*/
+.list .btn a,
+.list2 .btn a {
+	display: block;		/*幅一杯にとる*/
+	margin-top: 20px;	/*ボタンの上に空けるスペース*/
+}
+
+/*矢印アイコン（Font Awesome）*/
+.btn.arrow a::after {
+	font-family: "Font Awesome 5 Free";	/*Font Awesomeを使う指定*/
+	content: "\f0a9";	/*使いたいアイコン名をここで指定。Font Awesomeに記載されています。詳しくは当テンプレートのマニュアルを読んで下さい。*/
+	color: #fff;		/*アイコンの色*/
+	font-weight: bold;
+	padding-left: 15px;		/*テキストとの間に空けるスペース*/
+	transform: scale(1.4);	/*サイズを1.4倍にする設定*/
+	transition: 0.3s;
+}
+
+/*矢印アイコン（Font Awesome）のマウスオン時*/
+.btn.arrow a:hover::after {
+	transform: scale(1.6);	/*サイズを少し大きくする*/
+}
+
+
+/*テーブル
+---------------------------------------------------------------------------*/
+/*テーブル１行目に入った見出し部分（※caption）*/
+.ta1 caption {
+	font-size: 2.5rem;
+	padding: 10px 5px;			/*上下、左右へのボックス内の余白。基本的に数行下の「.ta1 th, .ta1 td」のpaddingと揃えておけばOKです。*/
+	background: #57524b;		/*背景色*/
+	color: #fff;				/*文字色*/
+}
+
+/*ta1テーブルブロック設定*/
+.ta1 {
+	border-top: 1px solid #d3c99f;	/*テーブルの一番上の線。幅、線種、色*/
+	table-layout: fixed;
+	width: 80%;
+	margin: 0 auto 50px;		/*最後の「30px」がテーブルの下に空けるスペースです*/
+	background: rgba(255,255,255,0.5);	/*背景色。255,255,255は白のことで0.5は色が50%出た状態のこと。*/
+}
+
+/*tr（１行分）タグ設定*/
+.ta1 tr {
+	border-bottom: 1px solid #d3c99f;	/*テーブルの下線。幅、線種、色*/
+}
+
+/*th（左側）、td（右側）の共通設定*/
+.ta1 th, .ta1 td {
+	padding: 10px 5px;		/*上下、左右へのボックス内の余白*。基本的に数行上の「.ta1 caption」のpaddingと揃えておけばOKです。*/
+	word-break: break-all;	/*英語などのテキストを改行で自動的に折り返す設定。これがないと、テーブルを突き抜けて表示される場合があります。*/
+}
+
+/*th（左側）のみの設定*/
+.ta1 th {
+	width: 30%;			/*幅*/
+	text-align: center;	
+}
+
+
+.ta1 td {
+  text-align: left !important;
+}
+
+
+.ta2 caption {
+	font-size: 2.5rem;
+	padding: 10px 5px;			/*上下、左右へのボックス内の余白。基本的に数行下の「.ta1 th, .ta1 td」のpaddingと揃えておけばOKです。*/
+	background: rgb(0 112 255);		/*背景色*/
+	color: #fff;				/*文字色*/
+	margin-bottom: -30px;
+}
+
+.ta2 {
+	border-top: 1px solid #d3c99f;	/*テーブルの一番上の線。幅、線種、色*/
+	table-layout: fixed;
+	width: 80%;
+	margin: 0 auto 30px;		/*最後の「30px」がテーブルの下に空けるスペースです*/
+	background: rgba(255,255,255,0.5);	/*背景色。255,255,255は白のことで0.5は色が50%出た状態のこと。*/
+}
+
+/*tr（１行分）タグ設定*/
+.ta2 tr {
+	border-bottom: 1px solid #d3c99f;	/*テーブルの下線。幅、線種、色*/
+}
+
+/*th（左側）、td（右側）の共通設定*/
+.ta2 th, .ta2 td {
+	padding: 10px 5px;		/*上下、左右へのボックス内の余白*。基本的に数行上の「.ta1 caption」のpaddingと揃えておけばOKです。*/
+	word-break: break-all;	/*英語などのテキストを改行で自動的に折り返す設定。これがないと、テーブルを突き抜けて表示される場合があります。*/
+}
+
+/*th（左側）のみの設定*/
+.ta2 th {
+	width: 30%;			/*幅*/
+	text-align: left;	/*左よせにする*/
+}
+
+
+
+
+
+
+
+
+
+
+
+/*体験学習のお申込みはこちら*/
+.block-mousikomi {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: #e6f4ff;
+  padding: 20px 20px 40px;
+  border-radius: 8px;
+}
+
+#mousikomi h2 {
+    font-size: 2.0rem; 
+    display: block;
+  width: 80%;
+  margin: 0 auto;
+
+  background: #0070ff;
+  color: #fff;
+  padding: 10px 5px;
+}
+#mousikomi {
+  text-align: center;
+}
+/* 🔵 青 */
+.btn-blue {
+  background: linear-gradient(180deg, #4da3ff, #0070ff);
+  box-shadow: 0 4px 0 #004bb5, 0 6px 12px rgba(0,0,0,0.2);
+}
+#mousikomi .ta1 {
+  margin-bottom: 15px;
+  background: #f0f8ff;
+}
+
+#mousikomi .btn {
+  display: flex;
+  justify-content: center;  
+  margin-top: 5px; 
+}
+
+#mousikomi .btn input {
+  display: block; 
+  margin: 0 auto;
+}
+
+
+
+
+
+
+/*問い合わせ*/
+#toiawase {
+  background: #ffd152;
+  width: 50%;
+  margin: 100px auto; 
+  padding: 60px 0;
+}
+#toiawase > div {
+  padding: 0 !important;
+}
+#toiawase h2 {
+  background: #f57c00;   /* ← 濃いオレンジ */
+  color: #fff;
+
+  display: block;
+  width: 80%;            /* ← 他と揃える */
+  margin: 0 auto 0px;   /* ← 中央＋下に余白 */
+  padding: 12px 0;
+
+  text-align: center;
+
+  font-size: 1.7rem;
+}
+#toiawase .ta1 {
+  margin: 0 auto;
+}
+.ta1 .submit-cell input {
+  display: block;
+  margin: 0 auto;
+}
+
+.btn-main {
+  padding: 14px 48px;
+
+  font-weight: bold;
+  border-radius: 999px;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* 🟠 オレンジボタン */
+.btn-orange {
+  background: linear-gradient(180deg, #ff9800, #f57c00);
+  box-shadow: 0 4px 0 #c25f00, 0 6px 12px rgba(0,0,0,0.2);
+}
+
+
+
+
+.submit-cell {
+  text-align: center;
+  padding: 0px 0;
+}
+
+.submit-cell input {
+  background: linear-gradient(180deg, #ff9800, #f57c00); /* ← グラデ */
+  color: #fff;
+  border: none;
+
+  padding: 14px 48px;
+  font-size: 16px;
+  font-weight: bold;
+
+  border-radius: 999px;
+  cursor: pointer;
+
+  box-shadow: 0 4px 0 #c25f00, 0 6px 12px rgba(0,0,0,0.2); /* ← 立体感 */
+  transform: translateY(-5px); 
+}
+
+.submit-cell input:hover {
+  background: #e65100;
+}
+
+
+
+
+/*「① IT技術の進歩とニーズの急増」「② 不足しているIT人材の確保」の設定*/
+.point-box {
+  position: relative;
+  width: 70%;              /* ← 追加 */
+  margin: 0 auto 15px;     /* ← 中央寄せ */
+  padding: 40px 20px 40px;
+  text-align: center;
+  font-size: 37px;
+  font-weight: bold;
+  color: rgb(0 112 255);
+  background: #FFFD52;
+  border-radius: 70px;
+}
+
+
+
+
+/*PAGE TOP（↑）設定
+---------------------------------------------------------------------------*/
+.pagetop-show {display: block;}
+
+/*ボタンの設定*/
+.pagetop a {
+	display: block;text-decoration: none;text-align: center;
+  	text-decoration: none;
+	text-align: center;
+
+
+	color: #fff;		/*文字色*/
+	font-size: 1.5rem;	/*文字サイズ。remの単位についてはテンプレート内の解説をお読み下さい。*/
+	background: rgba(0,0,0,0.3);	/*背景色。0,0,0は黒の事で0.3は色が30%出た状態。*/
+	width: 60px;		/*幅*/
+	line-height: 60px;	/*高さ*/
+	border-radius: 58% 42% 61% 39% / 44% 55% 45% 56%;	/*角丸の指定*/
+}
+.pagetop {
+  display: block !important;
+}
+/*マウスオン時*/
+.pagetop a:hover {
+	background: rgba(0,0,0,0.5);	/*背景色。0,0,0は黒の事で0.5は色が50%出た状態。*/
+}
+.pagetop a:focus {
+  outline: none;
+}
+.pagetop a:focus-visible {
+  outline: none;
+}
+
+/*その他
+---------------------------------------------------------------------------*/
+.clearfix::after {content: "";display: block;clear: both;}
+.color-theme, .color-theme a {color: #1FA8FF !important;}
+.color-check, .color-check a {color: #f00 !important;}
+
+.c {
+	text-align: center !important;
+}
+.c caption {
+	font-size: 2.5rem;
+	padding: 10px 5px;			/*上下、左右へのボックス内の余白。基本的に数行下の「.ta1 th, .ta1 td」のpaddingと揃えておけばOKです。*/
+	background: #57524b;		/*背景色*/
+	color: #fff;				/*文字色*/
+}
+
+
+.ws {width: 95%;display: block;}
+.wl {width: 95%;display: block;}
+.mb30 {margin-bottom: 30px;}
+.look {border: 1px solid #ccc;padding: 0px 10px;background: rgba(0,0,0,0.05);border-radius: 5px;margin: 5px 0;}
+.deco .look {background: rgba(255,255,255,0.2);}
+
+
+.error {
+  color: red;
+}
+
+
+
+
+
+/*---------------------------------------------------------------------------
+ここから下は画面幅700px以上の追加指定
+---------------------------------------------------------------------------*/
+@media screen and (min-width:700px) {
+
+
+/*header（ロゴなどが入った最上段のブロック）
+---------------------------------------------------------------------------*/
+/*ロゴ画像*/
+header .logo {
+	margin-top: 20px;	/*ロゴの上部に空けるスペース*/
+	margin-left: 30px;	/*ロゴの左側に空けるスペース*/
+}
+
+/*興味と好奇心～コピー　設定*/
+.home header .logo {
+	width: 50%;			/*ロゴ画像の幅*/
+	margin-top: 10px;	
+	margin-left: -10px;	/*ロゴの左側に空けるスペース*/
+}
+
+
+
+
+
+/*２カラム利用時
+---------------------------------------------------------------------------*/
+.c2 {
+	flex-direction: row;
+	justify-content: space-between;
+}
+
+
+/*２カラム利用時のmainブロック（※冒頭に「.(ドット)」がついていない「main」とは全く異なるので注意して下さい）
+---------------------------------------------------------------------------*/
+.main {
+	order: 1;	/*.mainと.subの左右への配置指定。数字が小さい順に並びます。*/
+	width: calc(100% - 250px);	/*幅。250pxの数字は、.subで指定しているwidthに余白を50px含めて設定しています。*/
+}
+
+
+
+
+
+
+/*２カラム利用時のsubブロック
+---------------------------------------------------------------------------*/
+.sub {
+	order: 0;	/*.mainと.subの左右への配置指定。数字が小さい順に並びます。*/
+	width: 200px;	/*幅。大幅に変更する際は、上の.mainのwidthの250pxの値も調整して下さい。*/
+}
+
+/*.subブロックのpタグ*/
+.sub p {
+	margin: 0 0 30px;	/*上、左右、下へ空けるスペース*/
+}
+
+
+/*footer（フッターメニューとコピーライトを囲むブロック。下にあるfooterとは異なるタグなので間違えないで下さい。）
+---------------------------------------------------------------------------*/
+/*フッターブロック*/
+.block-footer {
+	margin-top: 100px;		/*フッターの上部(外側)に空けるスペース。上にあるコンテンツとのバランス調整です。*/
+}
+
+
+
+
+
+/*listブロック（２カラムタイプ、横長タイプ）、list2ブロック（枠が動く３カラムタイプ）の設定
+---------------------------------------------------------------------------*/
+/*１個あたりのボックスの指定。「２カラムタイプ」「横長タイプ」共通に適用されます。*/
+
+
+/*画像の指定。「２カラムタイプ」「横長タイプ」共通に適用されます。*/
+.list figure {
+	width: 50%;			/*幅*/
+	margin-top: 10px;
+	margin-right: 10px;	/*画像とテキストブロックの間にとる余白*/
+}
+
+
+
+
+
+/*「２カラムタイプ」のlistボックス全体を囲むボックス*/
+.list-container {
+	flex-direction: row;	/*子要素を横並びにする*/
+}
+
+/*「２カラムタイプ」のlistボックス。１個あたりのボックスの指定です。*/
+.list-container .list {
+	width: 48%;	/*ボックスの幅*/
+}
+.list-container .list2 {
+	width: 30%;	/*ボックスの幅*/
+}
+
+/*2023/01/19追記*/
+.list div {
+	flex: 1;
+}
+
+
+/*PAGE TOP（↑）設定
+---------------------------------------------------------------------------*/
+
+
+/*　※注意！　下の閉じカッコ　}　はこのブロックに必要なので、削除しないで下さい。　*/
+}
+
+
+
+
+/*キャラクター（一番下）*/
+.chara {
+  display: flex;
+  justify-content: center; /* 横中央 */
+  gap: 40px;             /* 画像とテキストの間 */
+  max-width: 900px;
+  margin: 80px auto 20px;
+}
+
+.chara00 {
+  width: 12vw;     /* 画面幅に応じて変わる */
+  max-width: 180px;
+  min-width: 100px;
+    position: relative;
+      animation: float 4s ease-in-out infinite;
+        transform: translateY(10px);
+}
+
+.character-text {
+  max-width: 340px;
+}
+
+.sub {
+  font-size: 14px;
+  color: #555;
+}
+.text01 {
+    font-size: 13px;
+  margin-top: 20px;
+    margin-bottom: 5px;
+}
+.text02 {
+  font-size: 36px;
+  font-weight: bold;
+  margin-top: 0;
+}
+.text03 {
+  text-align: justify;
+}
+
+.chara01,
+.chara02 {
+  width: 30vw;     /* 画面幅に応じて変わる */
+  margin: auto;
+  display: block;
+  max-width: 450px;
+  min-width: 80px;
+}
+
+
+.border{
+    width: 80%;
+  margin: 80px auto;
+
+  height: 6px;  /* 線の太さ */
+
+  background: radial-gradient(circle at center, #54b1fd 50%, transparent 51%) repeat-x;
+  background-size: 12px 6px;
+}
+
+.chara {
+  position: relative;   /* ← これ重要 */
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+
+  max-width: 900px;
+  width: 90%;
+  margin: 80px auto;
+
+  padding: 0;           /* ← 白BOX感を消す */
+  background: none;     /* ← 完全に消す */
+}
+
+
+/* 2枚を重ねる */
+.chara00 img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+/* 初期状態 */
+.chara-a {
+  opacity: 1;
+}
+
+.chara-b {
+  opacity: 0;
+}
+
+/* フェードアニメーション */
+@keyframes charaFadeA {
+  0%, 45%, 100% { opacity: 1; }
+  50%, 95% { opacity: 0; }
+}
+
+@keyframes charaFadeB {
+  0%, 45%, 100% { opacity: 0; }
+  50%, 95% { opacity: 1; }
+}
+
+/* アニメーション適用 */
+.chara-a {
+  animation: charaFadeA 6s infinite;
+}
+
+.chara-b {
+  animation: charaFadeB 4s infinite;
+}
+
+.chara::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  width: 950px;   /* ← サイズ調整 */
+  height: 950px;
+
+  background: url("../images/bg_white_circle.png") no-repeat center;
+  background-size: contain;
+
+  z-index: -1;    /* ← 後ろに回す */
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(30px);
+  }
+  50% {
+    transform: translateY(0px);
+  }
+}
+
+
+.footer_jyusyo .addr {
+  display: inline;
+}
+
+
+
+
+
+/*---------------------------------------------------------------------------
+ここから下は画面幅900px以上の追加指定
+---------------------------------------------------------------------------*/
+
+
+
+/*全体の設定
+---------------------------------------------------------------------------*/
+html, body {
+	font-size: 16px;	/*基準となるフォントサイズの上書き*/
+}
+
+
+/*contentsブロック
+---------------------------------------------------------------------------*/
+/*トップページのみ、コンテンツ上部に余白をとります。お好みで数値は調整して下さい。*/
+.home #contents {
+	margin-top: 250px;
+}
+
+
+/*「お知らせ」ブロック
+---------------------------------------------------------------------------*/
+/*日付(dt)設定*/
+#new dt {
+	width: 14em;	/*幅。14文字(em)分。*/
+	display: flex;	/*flexボックスを使う指定*/
+	justify-content: space-between;	/*日付とアイコンをそれぞれ端に寄せる*/
+}
+
+/*日付の横のマーク（共通設定）*/
+#new dt span {
+	width: 6em;				/*幅。6文字(em)分。*/
+	background: #999;		/*背景色*/
+	color: #fff;			/*文字色*/
+	font-size: 0.9em;		/*文字サイズを90%に。*/
+	text-align: center;		/*文字をセンタリング*/
+	border-radius: 3px;		/*角を少しだけ丸くする*/
+	margin-right: 1.2em;	/*アイコンの右側に空けるスペース*/
+	align-self: flex-start;	/*高さを間延びさせない指定*/
+	line-height: 1.8;		/*行間を少し狭く*/
+	position: relative;top: 0.4em;	/*上下の配置バランスの微調整*/
+}
+
+
+
+
+
+
+.button-solid-pill {
+  /* 省略 */
+
+  height: 64px;
+  border-radius: 32px; /* (buttonの高さ / 2) の値 */
+}
+
+
+
+/*テーブル
+---------------------------------------------------------------------------*/
+/*テーブル１行目に入った見出し部分（※caption）*/
+.ta1 caption {
+	padding: 5px 15px;		/*上下、左右へのボックス内の余白*/
+}
+
+/*th（左側）、td（右側）の共通設定*/
+.ta1 th, .ta1 td {
+	padding: 20px 15px;		/*上下、左右へのボックス内の余白*/
+}
+
+/*th（左側）のみの設定*/
+.ta1 th {
+	width: 20%;		/*幅*/
+}
+
+
+/*その他
+---------------------------------------------------------------------------*/
+.ws {width: 48%;display: inline;}
+
+
+
+
+/* 	「電子クラフト」「プログラミング」タイトル画像 */
+.text-area .title-img {
+    display: block;
+    width: 120%;
+    margin: 0 auto 20px;
+}
+
+
+
+
+
+.section-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 90%;
+}
+
+
+
+  #mousikomi .btn-main {
+    font-size: 18px;     /* ← 文字を少し大きく */
+    padding: 17px 50px;  /* ← ボタンサイズUP */
+  }
+
+.pagetop {
+	position: fixed;
+	right: 20px;
+	bottom: 20px;
+	z-index: 999999;
+	display: block;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*レスポンシブ関係////////////////////////////////////////////////////////////
+---------------------------------------------------------------------------*/
+@media (max-width: 1024px) {
+.container {
+  width: 100%;
+}
+
+  /* スライド */
+
+.slider img {
+	  transform: translate(30px, 20px);
+	  margin-left: 120px;   /* ← 右に動く */
+  margin-top: 20px;    /* ← 下に動く */
+  width: 55%;
+  height: auto;
+}
+.slider_area {
+  	display: flex;
+	align-items: flex-start; 
+	  position: relative;
+	  z-index: 1; 
+}
+.slider {
+  width: 350px;
+  max-width: 100%;
+  margin: 0 auto;   /* ← 中央寄せ */
+}
+.top-logo {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.top-logo .tel {
+  width: 140px;   /* ← 少し小さく */
+    height: auto;   /* ← これが超重要 */
+  margin: 20px 0 0 20px;
+}
+.left-img {
+  	width: 50%;
+	margin-top: 50px;   /* ↓ 下に下げる */
+	margin-left: 20px;  /* → 右に動かす */
+	  position: relative;
+}
+
+
+/*イベントタイトル「電子クラフト＆プログラミング」ロゴ画像への設定*/
+.event_title {
+  width: 1200px;
+  margin: -20px 0 0 -190px;
+	padding-top: 0;
+  	z-index: 5;
+}
+
+/*体験学習　文字などの設定*/
+.list10 {
+	max-width: 1200px;   /* ← 追加（ここが超重要） */
+	width: 100%;         /* ← 画面に対して余白確保 */
+  
+	margin: 0 auto 30px; 
+  
+	display: flex;					/*flexボックスを使う指定*/
+  gap: 40px;                   /* ← 余白はgapで管理 */
+
+	background: #fff;				/*背景色。*/
+	color: #57524b;					/*文字色*/
+	padding: 50px;					/*ボックス内の余白*/
+	box-shadow: 2px 2px 10px rgba(0,0,0,0.15);	/*ボックスの影。右へ、下へ、ぼかし幅の順。0,0,0は黒の事で0.15は色が15%出た状態。*/
+	border-radius: 8px;				/*角を丸くする指定*/
+	overflow: hidden;				/*はみ出た要素を非表示にする。画像の角が飛び出ないようにする為の指定です。*/
+}
+.text-area {
+  text-align: center; /* タブレットでは中央寄せにすると統一感出る */
+}
+.text-area h4 {
+  text-align: left;
+}
+.chara01 {
+    position: relative;
+    left: 85%;
+    transform: translateX(-50%);
+    margin-top: 20px;
+  }
+.chara01 img {
+    display: inline-block;  /* ← 中央寄せが効く状態に */
+    max-width: 300px;
+      width: auto;        /* ← 元サイズに戻す */
+    max-width: 100%;    /* ← はみ出し防止だけ */
+  }
+.chara02 {
+    position: relative;
+    left: 85%;
+    transform: translateX(-50%);
+    margin-top: 20px;
+  }
+.chara02 img {
+    display: inline-block;  /* ← 中央寄せが効く状態に */
+    max-width: 300px;
+      width: auto;        /* ← 元サイズに戻す */
+    max-width: 100%;    /* ← はみ出し防止だけ */
+  }
+  .yellow-area {
+    max-width: 1300px;
+  width: 100%;        /* ←可変にする */
+  padding: 15px 20px; /* ←左右に少し余白つけるのがコツ */
+  box-sizing: border-box;
+  }
+  .ta1 {
+  width: 100%;
+}
+.ta1 caption {
+	font-size: 2.1rem;
+	padding: 5px 5px;			/*上下、左右へのボックス内の余白。基本的に数行下の「.ta1 th, .ta1 td」のpaddingと揃えておけばOKです。*/
+	background: #57524b;		/*背景色*/
+	color: #fff;				/*文字色*/
+}
+
+
+.image-container img:not(.title-img) {
+    width: 100%;
+}
+
+
+
+
+   .yellow-area,
+  #gaiyou {
+      display: inline-block;
+      width: 100%;
+  }
+
+  .yellow-area h2 {
+    font-size: 18px;
+    line-height: 1.4;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  .yellow-area h3 {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  .yellow-area p {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+
+
+  .naritai {
+    display: flex;
+    flex-direction: column;  /* ← flex/relativeの影響をリセット */
+	align-items: center; 
+  }
+  .naritai_img {
+    order: -1;   /* ← これが最重要（上に持ってくる） */
+    text-align: right;
+    margin-bottom: 10px;
+  }
+  .naritai_img img {
+    width: 70%;
+  }
+
+.block-mousikomi h2 {
+  font-size: 25px; 
+  display: block;
+  padding: 20px 0;
+  width: 100% !important;
+  background: #0070ff;
+  color: #fff;
+  text-align: center;
+}
+  #mousikomi .btn-main {
+    padding: 16px 50px;
+    font-size: 17px;
+  }
+
+
+
+
+
+/*問い合わせ*/
+#toiawase {
+  background: #ffd152;
+  width: 75%;
+  margin: 100px auto; 
+  padding: 40px 0;
+}
+
+#toiawase h2 {
+  background: #f57c00;   /* ← 濃いオレンジ */
+  color: #fff;
+  display: block;
+  width: 80%;            /* ← 他と揃える */
+  margin: 0 auto 0px;   /* ← 中央＋下に余白 */
+  padding: 12px 0;
+  text-align: center;
+
+  font-size: 1.7rem;
+}
+#toiawase .ta1 {
+    width: 80%;  
+  margin: 0 auto;
+  padding: 20px;
+  box-sizing: border-box;
+}
+.ta1 .submit-cell input {
+  display: block;
+  margin: 0 auto;
+}
+
+.btn-main {
+  padding: 14px 48px;
+
+  font-weight: bold;
+  border-radius: 999px;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* 🟠 オレンジボタン */
+.btn-orange {
+  background: linear-gradient(180deg, #ff9800, #f57c00);
+  box-shadow: 0 4px 0 #c25f00, 0 6px 12px rgba(0,0,0,0.2);
+}
+
+.submit-cell {
+  text-align: center;
+  padding: 0px 0;
+}
+
+.submit-cell input {
+  background: linear-gradient(180deg, #ff9800, #f57c00); /* ← グラデ */
+  color: #fff;
+  border: none;
+
+  padding: 14px 48px;
+  font-size: 16px;
+  font-weight: bold;
+
+  border-radius: 999px;
+  cursor: pointer;
+
+  box-shadow: 0 4px 0 #c25f00, 0 6px 12px rgba(0,0,0,0.2); /* ← 立体感 */
+  transform: translateY(-5px); 
+}
+
+.submit-cell input:hover {
+  background: #e65100;
+}
+
+
+
+
+  .chara00 {
+    width: 18vw;
+    max-width: 200px;
+  }
+
+  .chara01,
+  .chara02 {
+    width: 80vw;
+    max-width: 480px;
+  }
+
+
+
+
+
+
+  
+
+
+
+
+  }
+  /*　※注意！　下の閉じカッコ　}　はこのブロックに必要なので、削除しないで下さい。　*/
+
+
+
+
+
+
+
+
+
+  
+@media (max-width: 768px) {
+
+.deco > div {
+  max-width: 100%;
+  padding: 0 5px;
+  margin: 0 auto;
+  }
+  
+.slider {
+  width: 600px;
+  max-width: 100%;
+}
+
+
+  section .slider-inner {
+  padding-top: 0;
+}
+  .kazari1 {
+    top: -5%;
+    left: 15%;
+    width: 80px;
+  }
+  .kazari2 {
+    bottom: 5%;
+    left: 5%;
+    width: 70px;
+  }
+
+.center-text {
+  text-align: center;
+  font-size: 20px;
+}
+.text-area {
+  width: 100%;
+    max-width: 100%;
+  margin: 0 auto;
+}
+.text-area img {
+  display: block;
+      max-width: 100%;
+  margin: 0 auto 15px;
+
+  
+}
+.text-area,
+.h4 {
+  font-size: 10px;
+}
+.text-area p {
+  font-size: 14px;
+  line-height: 1.8;
+    max-width: 100%;
+  margin: 0 auto;
+    text-align: left;
+}
+.text-area h4 {
+    text-align: left;
+    margin-left: 0;
+    padding-left: 0;
+}
+  .text-area,
+  .image-container {
+    width: 100%;              /* ← 横幅いっぱい */
+  }
+
+
+
+.section {
+  position: relative;
+}
+
+
+.container { width: 100%; }
+
+
+.h4 {
+    font-size: 11px;     /* ← ここ重要（読みやすさ） */
+    line-height: 1.2;
+  }
+
+.list10_a,
+.list10_b,
+.h4 p {
+	display: block;
+    font-size: 18px;
+    line-height: 1.8;
+  }
+
+.list10 {
+  display: block;
+  width: 100%;
+  max-width: 400px;  /* ← PCで広がりすぎ防止 */
+    flex-direction: column;   /* ← 縦並び */
+    padding: 30px 20px;       /* ← 余白少しコンパクトに */
+  }
+
+.list10 p {
+  width: 100%;
+  display: block;
+  text-align: justify;
+  text-justify: inter-ideograph;
+}
+
+.list10 img {
+    margin-bottom: 10px;  /* ← 好きな数値に調整 */
+}
+
+
+  /* イベントタイトル */
+.event_title {
+    width: 100%;          /* ← はみ出し防止 */
+    margin: 0 auto 0 -10px; /* ← 上に余白（下げる）＋中央 */
+    text-align: center;   /* ← 念のため中央基準 */
+}
+.event_title img {
+    display: block;
+    margin: 0 auto;       /* ← 画像を中央に */
+    width: 100%;           /* ← 少し余白持たせる */
+    max-width: 400px;     /* ← 大きくなりすぎ防止 */
+
+    position: static;     /* ← ズラしリセット */
+    top: auto;
+    left: auto;
+}
+.header-main {
+    display: flex;
+    flex-direction: column;   /* ← 縦並び */
+    gap: 0px;                 /* ← 余白を詰める（重要） */
+}
+.title-img {
+  width: 110%;   
+}
+
+
+  .chara01,
+  .chara02 {
+    position: static !important;
+    left: auto !important;
+    transform: none !important;
+
+        display: flex;
+    justify-content: center;
+  }
+  .chara01 img,
+  .chara02 img {
+    width: 100%;
+    max-width: 200px;
+  }
+  .chara00 img {
+    width: 100%;
+    left: 0;
+  }
+  .chara00 {
+    position: relative;
+    left: 28px; /* ←ここで微調整 */
+    top: 30px;
+  }
+
+
+
+
+
+  
+.chara01,
+.chara02 {
+  display: flex;
+  justify-content: center;
+}
+
+.chara01 img,
+.chara02 img {
+  max-width: 250px;
+}
+.text03 {
+  text-align: center;   
+}
+
+  .chara00 {
+  display: flex;
+  justify-content: center;
+  }
+
+  .chara00 img {
+  width: 100%;        /* ← はみ出さない */
+  max-width: 200px;
+  margin: 0 auto;     /* ← 中央 */
+  display: block;
+  }
+
+  .character-text {
+    width: 100%;
+    max-width: 400px;
+    margin-left: 0px; 
+    margin-right: 0;
+    text-align: left;
+    font-size: 12px;
+    transform: none; 
+  }
+.text01 {
+  transform: translateX(10px);
+    white-space: nowrap;  
+  position: relative;
+  left: -30px;
+}
+.text02 {
+  position: relative;
+  top: -20px;
+  left: -20px; 
+}
+.text03 {
+    max-width: 190px;     /* ← 幅を制限（これが一番重要） */
+  margin: -30px 0px 0;  /* ← 中央配置 */
+  text-align: left; 
+    text-justify: inter-ideograph;
+  line-height: 1.6;
+}
+  .chara {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    overflow: visible; 
+  }
+.chara::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 490px;   /* ← サイズ調整 */
+  height: 600px;
+
+  background: url("../images/bg_white_circle.png") no-repeat center;
+  background-size: contain;
+
+  z-index: -1;    /* ← 後ろに回す */
+}
+
+
+
+  .image-container {
+  width: 50%;
+  max-width: 500px;   /* ← 広げる */
+  margin: 0 auto;
+  display: flex;
+      flex-direction: row !important;
+  gap: 10px;
+  justify-content: center;
+  }
+
+  /* 画像 */
+  .image-container img {
+    width: 47%;
+    height: auto;
+  }
+
+  /* 2カラム解除 */
+  .container {
+    flex-direction: column;
+  }
+
+
+
+  .top-logo {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .top-logo .tel {
+    width: 90px;   /* ← 少し小さく */
+      height: auto;   /* ← これが超重要 */
+    margin: 20px 0 0 20px;
+  }
+
+
+  .top-menu {
+    grid-template-columns: 1fr; /* 1列にする */
+    justify-content: stretch;
+	font-size: 12px;
+	line-height: 1.2;
+	margin-top: 15px;
+	margin-left: 20px;
+  }
+
+.top-menu a {
+  	white-space: nowrap;
+  }
+
+
+/* -- 興味と好奇心～画像 -- */  
+.left-img {
+  width: 70%;
+  max-width: 400px;
+  margin: 10px auto;
+  display: block;
+}
+
+section > div {
+    max-width: 95%;
+    padding: 0 5px;
+      margin: 0 auto;
+}
+.section-inner {
+  padding: 0;
+}
+section .slider-inner {
+  padding: 0;
+}
+
+
+
+  .deco {
+    background:
+      url(../images/bg_deco_top.png) repeat-x center top / 300px,
+      url(../images/bg_deco_bottom.png) repeat-x center bottom / 600px;
+
+    padding-top: 60px;     /* ← 縮小に合わせて調整 */
+    padding-bottom: 30px;  /* ← これも */
+  }
+
+
+  .naritai {
+    display: flex;
+    flex-direction: column;  /* ← flex/relativeの影響をリセット */
+	align-items: center; 
+  }
+  .naritai_img {
+    order: -1;   /* ← これが最重要（上に持ってくる） */
+    position: static;
+    text-align: center;
+    margin-bottom: 15px;
+  }
+  .naritai_img img {
+    width: 50%;
+  }
+  .naritai_text {
+  width: 90%;
+  max-width: 100%;
+  margin: 0 auto;
+  }
+.naritai_text h2,
+.naritai_text h3,
+.naritai_text p {
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+.deco .naritai_text {
+  width: 100% ;
+  max-width: none ;
+}
+.deco .naritai_text h2,
+.deco .naritai_text h3,
+.deco .naritai_text p {
+  width: 100% ;
+  max-width: none ;
+}
+
+
+/* ★なりたい職業だけフォント制御 */
+.deco .naritai_text {
+  font-size: 16px;   /* ← 基本サイズ（ここで全体調整） */
+}
+
+.deco .naritai_text h3 {
+  font-size: 18px;
+}
+
+.deco .naritai_text h2 {
+  font-size: 29px;
+}
+
+.deco .naritai_text p {
+  font-size: 15px;
+  line-height: 2.0;
+  text-align: justify;
+text-justify: inter-ideograph;
+}
+
+
+
+/* 必修化セクション */
+.block-hissyuu {
+  margin-bottom: 100px;
+}
+
+.block-hissyuu h3 {
+  font-size: 18px;
+  display: block;
+  width: 90%;
+  max-width: 100%;   /* ← 箱の幅（調整OK） */
+  margin: 0 auto 15px;
+  line-height: 1.7;
+  text-align: justify;
+  text-justify: inter-ideograph;
+}
+
+.block-hissyuu p {
+    width: 90%;
+  font-size: 11px;
+  margin-bottom: 16px;
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+  text-align: justify;
+  text-justify: inter-ideograph;
+}
+
+.block-hissyuu h2 {
+    font-size: 25px;
+    line-height: 1.3;   /* ← 行間も調整できる */
+  }
+
+ 
+
+.point-box {
+  width: 100%;
+  font-size: 14px;          /* ← 少し上げる（10pxは小さすぎ） */
+  font-weight: bold;
+  color: rgb(0 112 255);
+  background: #FFFD52;
+  border-radius: 50px;
+
+  padding: 16px 10px;       /* ← ★高さ調整（ここがメイン） */
+  line-height: 1.4;  
+}
+
+
+
+/* ← 夏休みの〜 */
+  .summer-title {
+    font-size: 25px;   /* ← スマホ用 */
+    line-height: 1.4;
+  }
+.block-summer .natuyasumi {
+  width: 90%;
+  font-size: 18px;   
+}
+
+
+/*  体験学習のお申し込み〜 */
+.block-mousikomi {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: #e6f4ff;
+  padding: 20px;
+  border-radius: 8px;
+}
+.block-mousikomi table {
+  width: 95%;
+  border-collapse: collapse;
+}
+/* 行 */
+#mousikomi .ta1 tr {
+  margin-bottom: 10px;
+}
+/* 項目 */
+#mousikomi .ta1 th {
+    white-space: nowrap;   /* ← 1行固定 */
+    word-break: keep-all;  /* ← 日本語でも強制改行させない */
+    width: 40%;            /* ← 左列の幅を確保 */
+    font-size: 14px;      /* ← 必要なら微調整 */
+}
+/* 入力欄 */
+#mousikomi .ta1 td {
+    width: 100%;
+}
+/* フォーム */
+#mousikomi input,
+#mousikomi select,
+#mousikomi textarea {
+  width: 45%;
+  box-sizing: border-box; /* ← はみ出し防止 */
+  padding: 4px 6px;   /* ← 小さくする */
+  font-size: 14px;    /* ← 少し下げる */
+}
+#mousikomi input,
+#mousikomi select {
+  width: 45%;
+}
+
+.block-mousikomi h2 {
+    display: block;
+  padding: 14px 0;
+  width: 100%;
+  background: #0070ff;
+  color: #fff;
+  text-align: center;
+    font-size: 20px;
+}
+  #mousikomi .block-mousikomi h2 {
+    font-size: 16px;
+    padding: 12px 0;
+  }
+.block-mousikomi .form-box {
+  width: 100%;
+}
+#mousikomi {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+#mousikomi th {
+  text-align: left;
+  padding-bottom: 4px;
+  font-weight: bold;
+}
+#mousikomi td {
+  padding-bottom: 16px;
+}
+#mousikomi input:not([type="submit"]),
+#mousikomi select,
+#mousikomi textarea {
+  width: 100%;
+  padding: 8px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+  /* テーブル全体の余白リセット */
+  #mousikomi .ta1 {
+    border-spacing: 0;
+  }
+
+  /* 行の余白を削る */
+  #mousikomi .ta1 td,
+  #mousikomi .ta1 th {
+    padding-top: 4px;
+    padding-bottom: 4px;  /* ← ここで縦の間隔を詰める */
+    vertical-align: middle;
+  }
+
+
+  /* 「お申し込み」青ボタン */
+  #mousikomi .submit-cell {
+    text-align: center;
+  }
+  #mousikomi .submit-cell input.btn-main.btn-blue {
+    width: auto;
+    display: inline-block;
+  }
+  #mousikomi .btn-main {
+  font-size: 15px;
+  padding: 18px 45px;
+  line-height: 1.4;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+  border: none;
+}
+  #mousikomi input.btn-main.btn-blue,
+  #mousikomi input.btn-main.btn-orange {
+    height: auto;
+    min-height: 0;
+  }
+  /* ① テーブルを完全基準化 */
+  #mousikomi .ta1 {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+  }
+
+  /* ② 行・セルの余計な余白リセット */
+  #mousikomi .ta1 th,
+  #mousikomi .ta1 td {
+    display: table-cell;
+    padding: 6px 0;
+    vertical-align: top;
+  }
+
+  /* ③ 項目（左ラベル） */
+  #mousikomi .ta1 th {
+    white-space: nowrap;
+    font-size: 14px;
+    text-align: left;
+    padding-right: 4x; 
+  }
+
+  /* ④ 入力欄 */
+  #mousikomi .ta1 td input,
+  #mousikomi .ta1 td select,
+  #mousikomi .ta1 td textarea {
+    width: 100%;
+    margin-top: 4px;
+  }
+  #mousikomi .ta1 td {
+        padding-top: 2px;
+    padding-bottom: 20px;
+  }
+  #mousikomi h2 {
+    font-size: 1.4rem;   /* ← 好きなサイズに調整OK */
+    padding: 10px 0;     /* ← 余白も軽く調整 */
+  }
+#mousikomi input[type="submit"] {
+  width: auto;
+}
+
+
+
+
+
+
+  
+  .list20 {
+    max-width: 97%;
+    padding: 10px 20px;
+    margin: 0 auto 0px;
+  }
+  .list20 h4 {
+    font-size: 22px;
+  }
+  .list20 p {
+    max-width: 100%;   /* ← 制限解除 */
+    font-size: 14px;
+      line-height: 1.7;  
+  }
+
+
+  .proj-wrap {
+    font-size: 12px;   /* ← 全体まとめて小さく */
+      padding-bottom: 10px;
+  }
+.proj-inner {
+  max-width: 95% !important;
+  margin: 0 auto !important;
+  padding: 0 10px;
+}
+
+
+  .t_proj,
+  .t_proj_b {
+    font-size: 15px;   /* ← 見出し系 */
+  }
+  .t_proj_c {
+    font-size: 13px;   /* ← 小さいラベル */
+    position: relative;
+    top: -5px;
+  }
+.t_proj,
+.proj-wrap p {
+    text-align: justify;
+    text-justify: inter-ideograph;
+  }
+.proj-wrap .t_proj {
+  margin-bottom: 5px;
+}
+.proj-wrap .t_proj_b {
+  margin-bottom: 5px;
+}
+
+.proj-wrap h3 {
+  font-size: 27px;   /* 好きなサイズに */
+}
+
+
+
+  .yellow-area {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 15px 10px;
+  }
+
+  .yellow-area h2 {
+    font-size: 18px;
+    line-height: 1.4;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .yellow-area h3 {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+
+  .yellow-area p {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  table {
+    width: 100% !important;
+    max-width: 100%;
+  }
+
+
+
+
+
+
+
+ 
+.ta1 tr {
+    display: flex;
+    flex-direction: column; /* ← 縦並びにする */
+  }
+#gaiyou .ta1 th {
+  order: 1;
+  text-align: left;
+  display: inline-block;   /* ← 重要 */
+  width: auto;             /* ← 重要（これ忘れると効かない） */
+  background: #ede887;
+  padding: 4px 42px;
+    line-height: 1.2;   /* ← 高さも少し詰める */
+  border-radius: 4px;
+  align-self: flex-start;
+  }
+
+  .ta1 td {
+    order: 2;  /* ← 下に */
+      width: 100%;
+  }
+
+
+  th,
+  td {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .ta1 caption {
+    font-size: 20px;   /* ← 好きに調整（14〜18くらい） */
+    margin-bottom: 0px;
+  }
+.ta1 td {
+  width: 100%;
+}
+    #map iframe {
+    width: 100%;      /* ← 横いっぱい */
+    height: 200px;    /* ← 高さだけ小さく（重要） */
+  }
+
+  #toiawase {
+      overflow-x: hidden;
+  background: #ffd152;
+  width: 90%;
+  margin: 100px auto; 
+  padding: 40px 0;
+}
+
+#toiawase h2 {
+  background: #f57c00;   /* ← 濃いオレンジ */
+  color: #ffffff;
+
+  display: block;
+  width: 100%;            /* ← 他と揃える */
+  margin: 0 auto 0px;   /* ← 中央＋下に余白 */
+  padding: 12px 0;
+
+  text-align: center;
+
+  font-size: 1.3rem;
+}
+#toiawase .ta1 {
+  margin: 0 auto;
+      width: 100%;        /* ← これが抜けていると左に寄る */
+    table-layout: fixed;
+}
+
+
+  #toiawase .ta1,
+  #toiawase .ta1 tbody,
+  #toiawase .ta1 tr,
+  #toiawase .ta1 th,
+  #toiawase .ta1 td {
+    display: block;
+    width: 100% ;
+  }
+
+  #toiawase .ta1 th {
+    white-space: nowrap;
+    padding: 6px 0 4px;
+    font-size: 14px;
+    text-align: left ;
+  }
+
+  #toiawase .ta1 td {
+    padding: 0 0 12px;
+  }
+
+  #toiawase .ta1 input,
+  #toiawase .ta1 textarea {
+    width: 100% ;
+    box-sizing: border-box;
+  }
+
+  #toiawase .submit-cell {
+    width: 100%;
+    display: inline-block;
+    padding: 8px 18px;
+        text-align: center !important;
+  }
+  #toiawase .submit-cell input.btn-main.btn-orange {
+    display: inline-block;
+    width: auto;
+  }
+  /* 送信ボタン行だけ線を消す */
+  /* submit行の線を完全に消す */
+  #toiawase .ta1 tr:last-child,
+  #toiawase .ta1 tr:last-child td,
+  #toiawase .ta1 tr:last-child th {
+    border: none;
+    background: none;
+  }
+  /* submit行の1つ上の線を消す */
+  #toiawase .ta1 tr:nth-last-child(2),
+  #toiawase .ta1 tr:nth-last-child(2) td,
+  #toiawase .ta1 tr:nth-last-child(2) th {
+    border-bottom: none;
+  }
+
+
+.btn-main {
+  padding: 14px 48px;
+
+  font-weight: bold;
+  border-radius: 999px;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* 🟠 オレンジボタン */
+.btn-orange {
+  background: linear-gradient(180deg, #ff9800, #f57c00);
+  box-shadow: 0 4px 0 #c25f00, 0 6px 12px rgba(0,0,0,0.2);
+ 
+}
+
+.submit-cell {
+  text-align: center;
+  padding: 0px 0;
+      width: 130px;   
+}
+
+.submit-cell input {
+  background: linear-gradient(180deg, #ff9800, #f57c00); /* ← グラデ */
+  color: #fff;
+  border: none;
+
+  padding: 14px 48px;
+  font-size: 14px;
+  font-weight: bold;
+
+  border-radius: 999px;
+  cursor: pointer;
+
+  box-shadow: 0 4px 0 #c25f00, 0 6px 12px rgba(0,0,0,0.2); /* ← 立体感 */
+  transform: translateY(-5px); 
+}
+
+.submit-cell input:hover {
+  background: #e65100;
+}
+
+
+
+
+
+.footer_jyusyo {
+  max-width: 500px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 10px;
+
+  box-sizing: border-box;  /* ← はみ出し防止 */
+
+  font-size: 12px;
+  display: flex;
+  justify-content: center;
+  color: #fff;           /* ← 文字を白に（見やすく） */
+    flex-direction: column;
+      position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.footer_jyusyo p {
+  width: 100%;
+  max-width: 500px;   /* ← 好きな幅に調整（重要） */
+  margin: 0 auto;
+}
+  .footer_jyusyo .addr {
+      max-width: 300px;
+    display: block;
+    margin-top: 2px;
+    word-break: break-word; 
+      word-break: break-word;
+  text-align: center;
+  }
+
+.Copyright {
+  font-size: 9px;
+      margin-bottom: 0;
+    padding-bottom: 20px; /* ← 内側に余白 */
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+#footer {
+    margin-top: 0 !important;
+}
+  .block-footer {
+    margin-top: 0 !important;
+  }
+  /* フッター直前の余白を消す */
+  section:last-of-type {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+
+
+
+
+
+
+
+
+
+
+/*　※注意！　下の閉じカッコ　}　はこのブロックに必要なので、削除しないで下さい。　*/
+}
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
